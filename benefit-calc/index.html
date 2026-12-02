@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 다자녀·육아 가구 숨은 지원금 1분 계산기 | 아동수당·부모급여·전기·가스 감면</title>
+<meta name="description" content="자녀 수와 막내 나이만 입력하면 2026년 아동수당·부모급여, 다자녀 전기·도시가스·수도 요금감면, 월세 세액공제까지 예상 연간 혜택을 바로 계산합니다. 입력값은 저장하지 않습니다.">
+<meta name="theme-color" content="#0d5c4b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 다자녀·육아 가구 숨은 지원금 1분 계산기">
+<meta property="og:description" content="자녀 수와 막내 나이만 고르면, 받을 수 있는 지원금과 요금감면을 한 번에. 2026년 공식 자료 기준.">
+<meta property="og:image" content="preview.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 다자녀·육아 가구 숨은 지원금 1분 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "자녀 수와 막내 나이를 입력하면 2026년 아동수당·부모급여, 다자녀 전기·도시가스·수도 요금감면, 월세 세액공제 등 예상 연간 혜택을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "자녀가 2명이어도 받을 게 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 아동수당·부모급여는 자녀 수와 관계없이 아이마다 받고, 대전 기준 수도요금 10% 감면, 월세 세액공제, 다자녀 자동차 취득세 50%, KTX 30% 할인도 해당됩니다. 자녀가 9세 이상이면 자녀세액공제도 2명 기준 55만원 받을 수 있습니다. 다만 전기·도시가스 감면은 자녀 3명 이상(또는 5인 이상 가구·출산 가구)이 기준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "소득이 있으면 못 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아동수당·부모급여와 전기·가스·수도 감면은 소득 기준이 없습니다. 월세 세액공제는 총급여 8,000만원 이하, 자녀장려금은 총소득 7,000만원·재산 2억 4,000만원 미만 기준이 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "신청하지 않아도 자동으로 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아동수당·부모급여는 한 번 신청하면 매달 자동 지급되지만, 전기·가스·수도 감면은 대상자가 직접 신청해야 합니다. 소급 적용이 되지 않는 경우가 많아 자격이 생기면 바로 신청하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 정보가 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이뤄지고, 입력값을 서버나 쿠키에 저장하지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calc">계산기로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="생활비연구소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9.5A3.5 3.5 0 0 1 8.5 6h7A3.5 3.5 0 0 1 19 9.5V19"/><path d="M8 19v-5h8v5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>
+      </span>
+      <span class="brand-text">생활비연구소 <em>제갈길</em></span>
+    </a>
+    <p class="header-meta"><span class="pulse" aria-hidden="true"></span>2026년 12월 기준 · 입력값 저장 없음</p>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow">다자녀·육아 가구 생활비 점검</p>
+    <h1>숨은 지원금,<br><span class="hl">1분이면 다 찾아요.</span></h1>
+    <p class="lede">자녀 수와 막내 나이만 고르면, 아동수당·부모급여부터 전기·가스·수도 감면, 월세 세액공제까지. 2026년 기준으로 받을 수 있는 돈을 한 번에 정리해 드려요.</p>
+    <ul class="trust-list">
+      <li>공식 자료로 확인</li>
+      <li>입력값 저장 없음</li>
+      <li>가입 없이 무료</li>
+    </ul>
+
+    <ul class="quick-facts" aria-label="2026년 주요 지원금 숫자">
+      <li><span class="qf-num">월 10만원</span><span class="qf-label">아동수당 · 만 9세 미만</span></li>
+      <li><span class="qf-num">30%</span><span class="qf-label">전기요금 · 월 최대 1.6만원</span></li>
+      <li><span class="qf-num">월 1.8만원</span><span class="qf-label">도시가스 · 동절기 감면</span></li>
+      <li><span class="qf-num">15~17%</span><span class="qf-label">월세 공제 · 최대 170만원</span></li>
+    </ul>
+  </section>
+
+  <div class="app-grid wrap">
+    <section class="calc-card" id="calc" aria-labelledby="calc-title">
+      <div class="calc-head">
+        <div>
+          <p class="section-kicker">30초 입력</p>
+          <h2 id="calc-title">내 조건만 골라 주세요</h2>
+        </div>
+        <span class="calc-badge">무료</span>
+      </div>
+
+      <form id="calcForm" novalidate>
+        <fieldset class="field">
+          <legend><span class="field-num">1</span>자녀 수</legend>
+          <p class="field-help">3명 이상은 3명 기준으로 계산해요.</p>
+          <div class="segmented children-grid">
+            <input type="radio" name="children" id="children-1" value="1">
+            <label for="children-1"><strong>1명</strong><span>첫째</span></label>
+            <input type="radio" name="children" id="children-2" value="2">
+            <label for="children-2"><strong>2명</strong><span>둘째까지</span></label>
+            <input type="radio" name="children" id="children-3" value="3" checked>
+            <label for="children-3"><strong>3명 이상</strong><span>다자녀</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend><span class="field-num">2</span>막내 자녀 나이</legend>
+          <p class="field-help">지원금은 막내 나이에 따라 달라져요.</p>
+          <div class="segmented age-grid">
+            <input type="radio" name="youngest" id="age-0" value="0-1">
+            <label for="age-0"><strong>만 0~1세</strong><span>부모급여</span></label>
+            <input type="radio" name="youngest" id="age-2" value="2-5" checked>
+            <label for="age-2"><strong>만 2~5세</strong><span>유아</span></label>
+            <input type="radio" name="youngest" id="age-6" value="6-7">
+            <label for="age-6"><strong>만 6~7세</strong><span>취학 전후</span></label>
+            <input type="radio" name="youngest" id="age-8" value="8plus">
+            <label for="age-8"><strong>만 8세 이상</strong><span>초·중·고</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend><span class="field-num">3</span>주거 형태</legend>
+          <p class="field-help">월세 세액공제는 월세 거주 시에만 해당돼요.</p>
+          <div class="segmented housing-grid">
+            <input type="radio" name="housing" id="housing-rent" value="rent" checked>
+            <label for="housing-rent"><strong>월세·전세</strong><span>무주택</span></label>
+            <input type="radio" name="housing" id="housing-own" value="own">
+            <label for="housing-own"><strong>자가</strong><span>주택 보유</span></label>
+          </div>
+        </fieldset>
+
+        <div class="rent-field" id="rentField">
+          <label for="monthlyRent">월세 금액 <span>(만원)</span></label>
+          <div class="rent-input">
+            <input type="number" id="monthlyRent" inputmode="numeric" min="0" max="500" step="5" value="50">
+            <span>만원</span>
+          </div>
+          <p>전세라면 0으로 두세요. 월세 세액공제에만 쓰여요.</p>
+        </div>
+
+        <fieldset class="field check-field">
+          <legend><span class="field-num">4</span>해당되는 항목</legend>
+          <label class="check-row" for="utilityEligible">
+            <input type="checkbox" id="utilityEligible" checked>
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>전기·도시가스·수도 요금감면 대상이에요</strong>
+              <span id="utilityHelp">자녀 3명 이상, 5인 이상 가구, 출산 가구가 대상이에요.</span>
+            </span>
+          </label>
+          <label class="check-row" for="localDeals">
+            <input type="checkbox" id="localDeals" checked>
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>K-가스캐시백·온통대전도 챙길게요</strong>
+              <span>절약 프로그램과 지역화폐 캐시백을 결과에 함께 보여 드려요.</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="primary-btn" id="calcBtn">
+          <span>내 지원금 계산하기</span>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
+        </button>
+        <p class="privacy-note">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8" rx="2"/><path d="M7 8.5V6.5a3 3 0 0 1 6 0v2"/></svg>
+          입력한 내용은 서버로 전송되지 않고, 브라우저 안에서만 계산돼요.
+        </p>
+      </form>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-title" aria-live="polite">
+      <div class="results-head">
+        <div>
+          <p class="section-kicker">2026년 기준</p>
+          <h2 id="results-title">계산 결과</h2>
+        </div>
+        <div class="condition-chips" id="conditionChips"></div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-main">
+          <p class="summary-label">선택한 조건의 예상 연간 혜택</p>
+          <p class="summary-amount" id="totalAmount">—</p>
+          <p class="summary-sub" id="totalSub">현금 지원 + 공과금 감면 + 세금·월세 절감을 모두 더한 추정치예요.</p>
+        </div>
+        <div class="summary-stats" id="summaryStats"></div>
+        <div class="ratio-bar" id="ratioBar" aria-hidden="true">
+          <span class="ratio-cash" id="ratioCash"></span>
+          <span class="ratio-bills" id="ratioBills"></span>
+          <span class="ratio-tax" id="ratioTax"></span>
+        </div>
+        <ul class="ratio-legend" id="ratioLegend">
+          <li><i class="legend-cash"></i>현금</li>
+          <li><i class="legend-bills"></i>공과금</li>
+          <li><i class="legend-tax"></i>세금·월세</li>
+        </ul>
+      </div>
+
+      <div id="benefitGroups" class="benefit-groups"></div>
+
+      <div class="caveat-box">
+        <h3>숫자를 읽기 전에</h3>
+        <ul>
+          <li>2026년 12월 2일까지 공개된 공식 자료로 계산한 <strong>추정치</strong>입니다. 실제 지급 여부와 금액은 신청 기관의 심사로 결정됩니다.</li>
+          <li>수도 요금 감면은 <strong>대전광역시 기준 예시</strong>입니다. 다른 지역은 조례에 따라 금액이 다릅니다.</li>
+          <li>대전 등 비수도권은 아동수당이 월 5,000원 더 붙지만, 이 계산에는 기본 10만원만 반영했어요.</li>
+          <li>자녀세액공제는 2026년부터 <strong>9세 이상 자녀</strong>만 대상이라, 자녀 나이를 알 수 없어 합계에서 빼고 조건부로 표시했습니다.</li>
+          <li>전기·도시가스 금액은 사용량에 따라 달라져, 30% 할인액이 월 한도보다 적으면 실제 감면액도 줄어듭니다.</li>
+          <li>조건부·1회성 혜택은 위 합계에 넣지 않고 따로 표시했어요.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-section wrap" id="checklist" aria-labelledby="cta-title">
+    <div class="cta-copy">
+      <p class="section-kicker light">여기서 끝내지 마세요</p>
+      <h2 id="cta-title">계산은 1분,<br>신청은 30분이면 돼요.</h2>
+      <p class="cta-lede">전기·가스·수도 감면 신청처부터 KTX 다자녀 할인, 12월 연말정산까지. 헷갈리는 신청 순서와 준비 서류를 8쪽 PDF 한 장에 정리했어요.</p>
+      <ul class="cta-list">
+        <li>공과금 3종 감면 — 신청처·준비물·놓치기 쉬운 함정</li>
+        <li>KTX·자동차 취득세·카드 공제까지 한 표에</li>
+        <li>12월에 할 일 12항목 체크리스트</li>
+      </ul>
+      <div class="cta-buy">
+        <a class="cta-btn is-disabled" id="ctaButton" aria-disabled="true">
+          <span class="cta-btn-label">크몽 판매 페이지 준비 중</span>
+          <span class="cta-price">5,000원</span>
+        </a>
+        <p class="cta-note" id="ctaNote">크몽 심사가 끝나면 바로 연결됩니다. 상품 번호 #887244 · 8쪽 PDF</p>
+      </div>
+    </div>
+    <div class="book-wrap" aria-hidden="true">
+      <div class="book">
+        <div class="book-spine"></div>
+        <div class="book-cover">
+          <p class="book-year">2026</p>
+          <p class="book-kicker">다자녀·육아 가구</p>
+          <h3>숨은 지원금<br>&amp; 생활비 절약</h3>
+          <p class="book-sub">체크리스트</p>
+          <div class="book-rule"></div>
+          <ul>
+            <li>전기·가스·수도</li>
+            <li>KTX·자동차·카드</li>
+            <li>12월 연말정산</li>
+          </ul>
+          <p class="book-foot">8쪽 PDF · 제갈길</p>
+        </div>
+      </div>
+      <span class="book-badge">8쪽</span>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <p class="section-kicker">자주 묻는 질문</p>
+    <h2 id="faq-title">계산하다 궁금한 것들</h2>
+    <div class="faq-list">
+      <details>
+        <summary>자녀가 2명이어도 받을 게 있나요?</summary>
+        <p>네. 아동수당·부모급여는 자녀 수와 관계없이 아이마다 받고, 대전 기준 수도요금 10% 감면, 월세 세액공제, 다자녀 자동차 취득세 50%, KTX 30% 할인도 해당됩니다. 자녀가 9세 이상이면 자녀세액공제도 2명 기준 55만원 받을 수 있어요. 다만 전기·도시가스 감면은 자녀 3명 이상(또는 5인 이상 가구·출산 가구)이 기준입니다.</p>
+      </details>
+      <details>
+        <summary>소득이 있으면 못 받나요?</summary>
+        <p>아동수당·부모급여와 전기·가스·수도 감면은 소득 기준이 없습니다. 월세 세액공제는 총급여 8,000만원 이하, 자녀장려금은 총소득 7,000만원·재산 2억 4,000만원 미만 기준이 있어요.</p>
+      </details>
+      <details>
+        <summary>계산 금액과 실제 고지서가 달라요.</summary>
+        <p>전기·가스는 사용량의 30% 또는 월 한도 중 작은 금액이 적용되고, 수도·지역 혜택은 지자체 조례에 따라 달라집니다. 이 계산기는 대전 기준 예시를 포함한 추정치라 실제 금액과 차이가 날 수 있어요.</p>
+      </details>
+      <details>
+        <summary>신청하지 않아도 자동으로 되나요?</summary>
+        <p>아동수당·부모급여는 한 번 신청하면 매달 자동 지급되지만, 전기·가스·수도 감면은 대상자가 직접 신청해야 합니다. 소급 적용이 되지 않는 경우가 많아 자격이 생기면 바로 신청하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 정보가 저장되나요?</summary>
+        <p>아니요. 모든 계산은 브라우저 안에서만 이뤄지고, 입력값을 서버나 쿠키에 저장하지 않습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">생활비연구소 <span>·</span> 제갈길</p>
+      <p class="footer-note">이 페이지는 2026년 12월 2일 기준 공개 자료로 만든 정보 제공용 도구입니다. 법률·세무 자문이 아니며, 실제 지급 여부와 금액은 신청 기관이 판단합니다.</p>
+    </div>
+    <details class="sources">
+      <summary>계산에 사용한 근거 자료</summary>
+      <ul>
+        <li><a href="https://www.mohw.go.kr/menu.es?mid=a10711030100" target="_blank" rel="noopener">보건복지부 · 아동수당 지급</a></li>
+        <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148961693" target="_blank" rel="noopener">보건복지부 · 2026년 아동수당 확대</a></li>
+        <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148957936" target="_blank" rel="noopener">보건복지부 · 2026년 부모급여</a></li>
+        <li><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003" target="_blank" rel="noopener">정부24 · 전기요금 복지할인</a></li>
+        <li><a href="https://www.kogas.or.kr/site/koGas/1020408010000" target="_blank" rel="noopener">한국가스공사 · 도시가스 요금경감</a></li>
+        <li><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/630000000660" target="_blank" rel="noopener">정부24 · 대전시 다자녀 수도요금 감면</a></li>
+        <li><a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025" target="_blank" rel="noopener">국세청 · 월세액 세액공제</a></li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7782" target="_blank" rel="noopener">국세청 · 자녀장려금</a></li>
+        <li><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/131200000008" target="_blank" rel="noopener">정부24 · 다자녀가구 자동차 취득세 감면</a></li>
+        <li><a href="https://k-gascashback.or.kr" target="_blank" rel="noopener">한국가스공사 · K-가스캐시백</a></li>
+        <li><a href="https://www.mogef.go.kr/sp/fam/sp_fam_f005.do" target="_blank" rel="noopener">성평등가족부 · 아이돌봄지원사업</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트가 켜져 있어야 동작합니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.</div>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
