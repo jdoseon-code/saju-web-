@@ -204,11 +204,15 @@
       if (elecBill(mid, opts).total < amount) lo = mid; else hi = mid;
     }
     // 누진 구간 경계에서는 기본요금이 뛰어 청구액이 건너뛰므로, 가까운 쪽을 고른다.
-    var down = Math.floor(lo);
-    var up = Math.ceil(hi);
-    var dDown = Math.abs(elecBill(down, opts).total - amount);
-    var dUp = Math.abs(elecBill(up, opts).total - amount);
-    return dDown <= dUp ? down : up;
+    var start = Math.max(0, Math.floor(lo) - 1);
+    var end = Math.min(3000, Math.ceil(hi) + 2);
+    var best = Math.round(hi);
+    var bestDiff = Infinity;
+    for (var k = start; k <= end; k++) {
+      var d = Math.abs(elecBill(k, opts).total - amount);
+      if (d < bestDiff - 0.001) { bestDiff = d; best = k; }
+    }
+    return best;
   }
 
   function gasBill(m3, opts) {
