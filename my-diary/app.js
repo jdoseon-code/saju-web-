@@ -529,7 +529,7 @@
       const src = safePhoto(r.photo);
       const thumb = src
         ? '<img class="diary-thumb" src="' + src + '" alt="">'
-        : '<span class="diary-thumb ph">' + (r.mood || '📝') + '</span>';
+        : '<span class="diary-thumb ph">📝</span>';
       const snippet = r.text ? esc(r.text.replace(/\s+/g, ' ').slice(0, 60)) : '사진만 남긴 날';
       return '<div class="diary-item" role="button" tabindex="0" data-action="diary-open" data-date="' + k + '">' +
         thumb +

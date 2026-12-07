@@ -752,6 +752,7 @@ kbd{
   display:flex;align-items:flex-end;justify-content:center;
   opacity:0;transition:opacity .2s ease;
 }
+.sheet-backdrop[hidden]{display:none;}
 .sheet-backdrop.show{opacity:1;}
 .sheet{
   width:100%;max-width:var(--max);
