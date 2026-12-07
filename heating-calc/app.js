@@ -203,7 +203,12 @@
       var mid = (lo + hi) / 2;
       if (elecBill(mid, opts).total < amount) lo = mid; else hi = mid;
     }
-    return Math.round(hi);
+    // 누진 구간 경계에서는 기본요금이 뛰어 청구액이 건너뛰므로, 가까운 쪽을 고른다.
+    var down = Math.floor(lo);
+    var up = Math.ceil(hi);
+    var dDown = Math.abs(elecBill(down, opts).total - amount);
+    var dUp = Math.abs(elecBill(up, opts).total - amount);
+    return dDown <= dUp ? down : up;
   }
 
   function gasBill(m3, opts) {
@@ -436,7 +441,7 @@
     // elec meta
     $('elecPlanTag').textContent = s.plan.name;
     if (s.mode === 'bill' && s.rawElec > 0) {
-      $('elecHelp').textContent = '청구액 ' + won(s.rawElec) + '은 약 ' + fmt(s.baseKwh) + 'kWh로 환산됩니다. TV수신료 2,500원이 포함된 금액이라면 빼고 넣어 주세요.';
+      $('elecHelp').textContent = '청구액 ' + won(s.rawElec) + '은 약 ' + fmt(s.baseKwh) + 'kWh로 환산됩니다. 누진 구간 경계에서는 금액이 건너뛰어 조금 어긋날 수 있고, TV수신료 2,500원이 들어 있다면 빼고 넣어 주세요.';
     } else if (s.mode === 'bill') {
       $('elecHelp').textContent = '최근 청구액(부가세 포함)을 넣으면 사용량으로 되돌려 계산합니다.';
     } else {

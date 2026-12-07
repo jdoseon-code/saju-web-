@@ -209,7 +209,7 @@ select:focus,input[type=number]:focus{
 .appliances-sum b{color:var(--warm);font-variant-numeric:tabular-nums}
 .appliance-list{margin-top:10px;display:grid;gap:6px}
 .appliance-item{
-  display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:center;gap:10px;
+  display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;
   padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;
   transition:border-color .15s,background .15s;
 }
@@ -227,7 +227,7 @@ select:focus,input[type=number]:focus{
 .appliance-name{font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .appliance-name small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
 .appliance-hours{display:flex;align-items:center;gap:4px}
-.appliance-hours input{height:36px;padding:0 6px;font-size:14px;text-align:center;border-radius:9px}
+.appliance-hours input{height:36px;flex:0 0 54px;width:54px;padding:0 4px;font-size:14px;text-align:center;border-radius:9px}
 .appliance-hours span{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
 
 .advanced{border-top:1px dashed var(--line);padding-top:16px}
@@ -436,7 +436,8 @@ table.detail tr.is-sub th,table.detail tr.is-sub td{color:var(--muted);font-weig
   .total-split{gap:8px}
   .hero-card-num{font-size:30px}
   .seg-item>span{font-size:13px;padding:8px 10px}
-  .appliance-item{grid-template-columns:minmax(0,1fr) 68px}
+  .appliance-item{grid-template-columns:minmax(0,1fr) 84px}
+  .save-table th,.save-table td{font-size:11.5px;padding-left:3px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
