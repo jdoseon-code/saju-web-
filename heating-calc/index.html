@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 난방비 계산기 | 전기세 누진제와 도시가스 요금 1분 계산</title>
+<meta name="description" content="이번 달 전기 사용량과 도시가스 사용량만 넣으면 겨울 전기세 누진 단계와 도시가스 요금, K-가스캐시백까지 한 번에 계산합니다. 2026년 12월 한전 요금표 기준, 입력값은 저장하지 않습니다.">
+<meta name="theme-color" content="#0b1a2f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="겨울 난방비 계산기 | 전기세 누진제와 도시가스 요금 1분 계산">
+<meta property="og:description" content="전기 사용량과 가스 사용량만 넣으면 이번 겨울 난방비와 절약액, 캐시백까지 바로 보여 드립니다.">
+<meta property="og:image" content="preview.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "겨울 난방비 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "전기 사용량과 도시가스 사용량으로 겨울 전기세(주택용 누진제)와 도시가스 요금, 절약 시 캐시백을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 고지서와 똑같나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 한전 주택용 요금표와 도시가스 주택용 단가로 계산한 참고값입니다. 실제 고지서는 검침 기간, TV수신료 2,500원, 아파트 관리비 항목, 지역 도시가스사 단가에 따라 달라집니다. 10원 단위 절사 방식 때문에 수백 원 차이가 날 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "우리 집은 저압인가요, 고압인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전기 고지서의 계약종별 칸을 보면 됩니다. 단독주택, 빌라, 다세대는 대개 저압이고, 단지 안에 변압기가 있는 아파트는 고압인 경우가 많습니다. 고압이면 같은 사용량이라도 기본요금과 단가가 낮습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전기 400kWh를 넘으면 왜 갑자기 비싸지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택용 전기는 200kWh, 400kWh에서 단가가 오르는 3단계 누진제입니다. 400kWh를 넘으면 기본요금이 1,600원에서 7,300원으로 오르고, 넘는 양에는 307.3원/kWh가 적용됩니다. 12월부터 2월까지 1,000kWh를 넘기면 그 초과분에는 736.2원/kWh의 슈퍼유저 요금이 붙습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "K-가스캐시백은 3%만 줄이면 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본 기준은 전년 같은 기간보다 3% 이상 절감입니다. 다만 겨울이 따뜻해지면 절감한 것으로 잡히는 양을 보정하기 위해 지역별 온도 보정계수가 붙어 실제 지급 기준이 8%에서 12% 안팎으로 올라간 해가 있었습니다. 그해 공지된 기준을 확인해야 합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calc">계산기로 바로가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">❄</span> 겨울 난방비 계산기</span>
+    <span class="topbar-tag">2026년 12월 요금 기준</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 12월부터 2월, 누진 3단계 주의</p>
+        <h1>겨울 전기세와 가스비,<br><em>한 달에 얼마</em> 나올까요?</h1>
+        <p class="lede">전기 사용량과 도시가스 사용량만 넣으면 이번 겨울 <strong>난방비 합계</strong>와 지금 내가 <strong>누진 몇 단계</strong>인지, 줄이면 <strong>얼마를 돌려받는지</strong>까지 한 번에 보여 드립니다.</p>
+        <ul class="trust">
+          <li>입력값 저장 0건</li>
+          <li>한전 요금표 기준</li>
+          <li>2026년 4분기 연료비조정 반영</li>
+        </ul>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-card-top">
+          <span>이번 달 예상</span>
+          <span class="pill">12월</span>
+        </div>
+        <div class="hero-card-num"><span id="heroTotal">0</span><small>원</small></div>
+        <div class="hero-card-bars">
+          <div><span class="k">전기</span><span id="heroElec" class="v">0원</span></div>
+          <div class="bar"><i id="heroBarElec" style="width:0%"></i></div>
+          <div><span class="k">도시가스</span><span id="heroGas" class="v">0원</span></div>
+          <div class="bar gas"><i id="heroBarGas" style="width:0%"></i></div>
+        </div>
+        <p class="hero-card-note">겨울 3개월이면 약 <b id="heroWinter">0원</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="inputs">
+
+      <!-- 전기 -->
+      <article class="card" id="panel-electric">
+        <header class="card-head">
+          <span class="card-step">1</span>
+          <div>
+            <h2>우리 집 전기</h2>
+            <p>고지서의 사용량이나 최근 청구액을 넣어 주세요.</p>
+          </div>
+        </header>
+
+        <div class="field">
+          <span class="field-label">계약 종별</span>
+          <div class="seg" role="radiogroup" aria-label="계약 종별">
+            <label class="seg-item">
+              <input type="radio" name="contract" value="low" checked>
+              <span>저압<small>단독, 빌라, 다세대</small></span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="contract" value="high">
+              <span>고압<small>아파트 단지 일괄</small></span>
+            </label>
+          </div>
+          <p class="field-help">전기 고지서의 계약종별 칸에서 확인할 수 있어요.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="members">가구원 수</label>
+            <select id="members">
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4" selected>4명</option>
+              <option value="5">5명</option>
+              <option value="6">6명 이상</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="welfare">복지할인</label>
+            <select id="welfare">
+              <option value="none" selected>해당 없음</option>
+              <option value="multi3">다자녀, 자녀 3명 이상</option>
+              <option value="big5">대가족, 가구원 5명 이상</option>
+              <option value="birth">출산가구, 3세 미만 자녀</option>
+            </select>
+          </div>
+        </div>
+        <p class="field-help" id="welfareHelp">복지할인은 신청해야 적용됩니다. 전기 30%(월 16,000원 한도), 도시가스는 다자녀만 동절기 18,000원 한도예요.</p>
+
+        <div class="field">
+          <span class="field-label">사용량 넣는 방법</span>
+          <div class="seg seg-wide" role="radiogroup" aria-label="전기 사용량 입력 방식">
+            <label class="seg-item">
+              <input type="radio" name="elecMode" value="kwh" checked>
+              <span>사용량으로<small>고지서 kWh</small></span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="elecMode" value="bill">
+              <span>청구액으로<small>낸 금액에서 역산</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="elecValue" id="elecValueLabel">이번 달 예상 사용량</label>
+          <div class="input-unit">
+            <input id="elecValue" type="number" inputmode="numeric" min="0" max="3000" step="1" value="350">
+            <span id="elecUnit">kWh</span>
+          </div>
+          <p class="field-help" id="elecHelp">겨울에는 난방가전 때문에 여름보다 100kWh 이상 늘기 쉽습니다.</p>
+        </div>
+
+        <div class="field appliances">
+          <div class="appliances-head">
+            <span class="field-label">겨울 난방가전 쓰는 만큼 더하기</span>
+            <span class="appliances-sum">추가 <b id="applianceKwh">0</b>kWh</span>
+          </div>
+          <ul class="appliance-list" id="applianceList"></ul>
+          <p class="field-help">제품에 적힌 소비전력과 하루 사용 시간으로 계산해요. 실제 소비는 사용 환경에 따라 달라집니다.</p>
+        </div>
+      </article>
+
+      <!-- 가스 -->
+      <article class="card" id="panel-gas">
+        <header class="card-head">
+          <span class="card-step">2</span>
+          <div>
+            <h2>우리 집 도시가스</h2>
+            <p>모르면 평수로 대략 잡아도 됩니다.</p>
+          </div>
+        </header>
+
+        <div class="field">
+          <span class="field-label">사용량 단위</span>
+          <div class="seg" role="radiogroup" aria-label="가스 사용량 단위">
+            <label class="seg-item">
+              <input type="radio" name="gasUnit" value="m3" checked>
+              <span>m³<small>계량기 숫자</small></span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="gasUnit" value="mj">
+              <span>MJ<small>고지서 사용열량</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="gasValue" id="gasValueLabel">이번 달 도시가스 사용량</label>
+          <div class="input-unit">
+            <input id="gasValue" type="number" inputmode="decimal" min="0" max="2000" step="1" value="110">
+            <span id="gasUnitLabel">m³</span>
+          </div>
+          <p class="field-help" id="gasHelp">겨울 한 달 24평 기준 100m³ 안팎, 32평 기준 150~170m³ 정도가 흔합니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">평수로 대략 잡기</span>
+          <div class="chips" id="gasPresets" role="group" aria-label="평수별 평균 사용량">
+            <button type="button" class="chip" data-m3="45">10평 이하</button>
+            <button type="button" class="chip" data-m3="70">15평</button>
+            <button type="button" class="chip" data-m3="110">24평</button>
+            <button type="button" class="chip" data-m3="170">32평</button>
+            <button type="button" class="chip" data-m3="230">40평 이상</button>
+          </div>
+          <p class="field-help">개별난방, 실내 22도, 하루 10시간 안팎 기준의 어림값입니다. 단열과 설정 온도에 따라 30% 이상 차이 날 수 있어요.</p>
+        </div>
+
+        <details class="field advanced">
+          <summary>지역 단가 직접 넣기</summary>
+          <div class="input-unit tight">
+            <input id="gasPrice" type="number" inputmode="decimal" min="0" step="0.0001" value="22.5268">
+            <span>원/MJ</span>
+          </div>
+          <p class="field-help">기본값은 서울 주택용 단가(2026년 11월 1일 기준, 부가세 별도)입니다. 다른 지역은 고지서의 MJ당 단가나 지역 도시가스사 요금표를 확인해 넣어 주세요. 기본요금은 1,250원으로 계산합니다.</p>
+        </details>
+      </article>
+
+      <p class="calc-note">입력한 값은 이 브라우저 안에서만 계산되고 어디에도 저장되지 않습니다.</p>
+    </div>
+
+    <!-- 결과 -->
+    <aside class="result" id="result" aria-live="polite">
+      <article class="card card-total">
+        <span class="total-label">이번 달 예상 난방비 합계</span>
+        <div class="total-num"><span id="totalMonth">0</span><small>원</small></div>
+        <div class="total-split">
+          <div>
+            <span class="k">전기</span>
+            <b id="elecTotal">0원</b>
+          </div>
+          <div>
+            <span class="k">도시가스</span>
+            <b id="gasTotal">0원</b>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-tier">
+        <div class="tier-head">
+          <h3>지금 내 전기 요금 단계</h3>
+          <span class="tier-badge" id="tierBadge">2단계</span>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-track">
+            <span class="gz gz1"></span><span class="gz gz2"></span><span class="gz gz3"></span>
+            <i class="gauge-fill" id="gaugeFill"></i>
+            <b class="gauge-pin" id="gaugePin"></b>
+          </div>
+          <div class="gauge-scale">
+            <span>0</span><span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span>
+          </div>
+        </div>
+        <p class="tier-message" id="tierMessage"></p>
+        <ul class="tier-facts">
+          <li><span>총 사용량</span><b id="factKwh">0kWh</b></li>
+          <li><span>기본요금</span><b id="factBase">0원</b></li>
+          <li><span>10kWh 더 쓰면</span><b id="factMarginal">0원</b></li>
+        </ul>
+        <p class="card-foot" id="applianceEffect" hidden></p>
+      </article>
+
+      <article class="card">
+        <div class="tier-head">
+          <h3>전기요금 계산 내역</h3>
+          <span class="mini-tag" id="elecPlanTag">주택용 저압</span>
+        </div>
+        <table class="detail" id="elecTable">
+          <tbody></tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <div class="tier-head">
+          <h3>도시가스 계산 내역</h3>
+          <span class="mini-tag" id="gasTag">서울 단가</span>
+        </div>
+        <table class="detail" id="gasTable">
+          <tbody></tbody>
+        </table>
+        <p class="card-foot" id="gasFoot"></p>
+      </article>
+
+      <div class="ad-slot" id="adTop" hidden></div>
+    </aside>
+  </section>
+
+  <!-- 절약 -->
+  <section class="wrap section" id="save">
+    <div class="section-head">
+      <p class="eyebrow dark"><span class="dot" aria-hidden="true"></span> 절약 시나리오</p>
+      <h2>같은 집에서 <em>이만큼</em> 아낄 수 있어요</h2>
+      <p class="section-lede">위에서 넣은 사용량을 기준으로 계산했습니다. 요금이 줄어드는 몫과 캐시백을 함께 보세요.</p>
+    </div>
+
+    <div class="save-grid">
+      <article class="card save-card">
+        <h3>전기를 줄이면</h3>
+        <p class="save-sub">주택용 에너지캐시백은 다음 달 전기요금에서 차감됩니다.</p>
+        <table class="save-table" id="elecSaveTable">
+          <thead><tr><th>절감률</th><th>요금 절감</th><th>캐시백</th><th>합계</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="card-foot">캐시백은 2026년 7월부터 12월 검침분까지 한시 확대된 단가입니다. 2027년 1월분부터의 기준은 아직 공지되지 않았습니다.</p>
+      </article>
+
+      <article class="card save-card">
+        <h3>도시가스를 줄이면</h3>
+        <p class="save-sub">K-가스캐시백은 신청자의 계좌로 현금으로 들어옵니다.</p>
+        <table class="save-table" id="gasSaveTable">
+          <thead><tr><th>절감률</th><th>요금 절감</th><th>캐시백</th><th>합계</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="card-foot">지급 단가는 3% 이상 10% 미만 50원, 10% 이상 20% 미만 100원, 20% 이상 30% 이하 200원(1m³당)입니다. 지역별 온도 보정으로 실제 지급 기준이 올라갈 수 있습니다.</p>
+      </article>
+    </div>
+
+    <div class="winter-strip">
+      <div>
+        <span class="k">12월부터 2월, 석 달이면</span>
+        <b id="winterTotal">0원</b>
+      </div>
+      <p>12월과 1월은 이 금액보다 더 나오고 2월은 조금 줄어드는 게 보통입니다. 검침일과 한파에 따라 달라집니다.</p>
+    </div>
+  </section>
+
+  <!-- 추천 아이템 -->
+  <section class="wrap section" id="items">
+    <div class="section-head">
+      <p class="eyebrow dark"><span class="dot" aria-hidden="true"></span> 겨울 준비물</p>
+      <h2>난방비를 깎는 <em>작은 물건들</em></h2>
+      <p class="section-lede">큰 지출 없이 바로 해 볼 수 있는 순서로 골랐습니다. 아래 링크는 쿠팡 검색 결과로 이동합니다.</p>
+    </div>
+
+    <div class="item-grid" id="itemGrid"></div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="kmong-slot" id="kmongSlot" hidden></div>
+    <div class="ad-slot wide" id="adBottom" hidden></div>
+  </section>
+
+  <!-- 기준 -->
+  <section class="wrap section" id="basis">
+    <div class="section-head">
+      <p class="eyebrow dark"><span class="dot" aria-hidden="true"></span> 계산 기준</p>
+      <h2>숫자는 여기서 가져왔습니다</h2>
+      <p class="section-lede">요금표는 바뀝니다. 고지서와 차이가 크면 아래 기준일과 단가를 먼저 확인해 보세요.</p>
+    </div>
+
+    <div class="basis-grid">
+      <article class="card basis-card">
+        <h3>전기, 주택용 저압과 고압</h3>
+        <table class="rate-table">
+          <thead>
+            <tr><th>단계</th><th>사용 구간</th><th>기본요금</th><th>전력량요금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1단계</td><td>200kWh 이하</td><td>910원</td><td>120.0원</td></tr>
+            <tr><td>2단계</td><td>201 ~ 400kWh</td><td>1,600원</td><td>214.6원</td></tr>
+            <tr><td>3단계</td><td>400kWh 초과</td><td>7,300원</td><td>307.3원</td></tr>
+          </tbody>
+        </table>
+        <p class="basis-note">위 표는 저압 기준입니다. 고압은 기본요금 730원, 1,260원, 6,060원이고 전력량요금은 105.0원, 174.0원, 242.3원입니다. 12월부터 2월까지 1,000kWh를 넘는 양은 저압 736.2원, 고압 593.3원이 적용됩니다.</p>
+        <p class="basis-note">여기에 기후환경요금 9.0원/kWh, 2026년 4분기 연료비조정요금 5.0원/kWh를 더하고, 부가가치세 10%와 전력산업기반기금 2.7%를 붙입니다. 예전 자료의 3.7%는 2025년 7월부터 2.7%로 내려간 값입니다.</p>
+      </article>
+
+      <article class="card basis-card">
+        <h3>도시가스, 주택용</h3>
+        <table class="rate-table">
+          <tbody>
+            <tr><th>단가</th><td>22.5268원/MJ (서울, 부가세 별도)</td></tr>
+            <tr><th>기본요금</th><td>1,250원/월</td></tr>
+            <tr><th>열량 환산</th><td>1m³ = 42.7MJ (계산용 평균)</td></tr>
+            <tr><th>부가가치세</th><td>10%</td></tr>
+          </tbody>
+        </table>
+        <p class="basis-note">도시가스는 전기와 달리 누진제가 없습니다. 쓰는 만큼 정비례로 늘어나고, 요금은 부피가 아니라 열량(MJ)으로 매깁니다. 실제 열량은 41.0 ~ 44.4MJ/m³ 범위에서 달마다 조금씩 달라집니다.</p>
+        <p class="basis-note">지역마다 소매 단가가 다릅니다. 서울은 2026년 11월 1일 조정에서도 동결됐고, 다른 지역은 도시가스사 요금표를 확인해 주세요.</p>
+      </article>
+    </div>
+
+    <div class="source-list">
+      <h3>확인한 자료</h3>
+      <ul>
+        <li>한국전력공사 사이버지점, 한글 전기요금표 주택용 저압과 고압 (적용일 2023년 11월 9일, 2026년 10월 확인)</li>
+        <li>한국전력공사, 2026년 4분기 연료비조정단가 공지 (2026년 9월 21일)</li>
+        <li>국가법령정보센터, 전기사업법 시행령 제36조 (전력산업기반기금 2.7%)</li>
+        <li>정부24 보조금24, 한국전력공사 전기요금 복지할인 (2026년 8월 14일 수정)</li>
+        <li>서울시 물가정보, 도시가스 용도별 소비자요금 (2026년 11월 1일 적용)</li>
+        <li>K-가스캐시백, 캐시백 지급단가와 온도 보정 안내 (2026년 12월 확인)</li>
+        <li>한국전력 주택용 에너지캐시백, 2026년 7월부터 12월 검침분 한시 확대 기준</li>
+        <li>한국도시가스협회, 주택용 요금경감 금액표 (다자녀 동절기 18,000원)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section" id="faq">
+    <div class="section-head">
+      <p class="eyebrow dark"><span class="dot" aria-hidden="true"></span> 자주 묻는 질문</p>
+      <h2>고지서를 보기 전에</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>계산 결과가 실제 고지서와 똑같나요?</summary>
+        <p>참고값입니다. 실제 고지서는 검침 기간이 달마다 며칠씩 어긋나고, TV수신료 2,500원과 아파트 관리비 항목이 함께 붙습니다. 10원 단위 절사 방식 때문에 수백 원 차이가 날 수 있어요. 청구액으로 역산할 때는 TV수신료를 빼고 넣어 주세요.</p>
+      </details>
+      <details>
+        <summary>우리 집은 저압인가요, 고압인가요?</summary>
+        <p>전기 고지서의 계약종별 칸을 보면 됩니다. 단독주택과 빌라, 다세대는 대개 저압이고, 단지 안에 변압기가 있는 아파트는 고압인 경우가 많습니다. 같은 양을 써도 고압이 조금 더 쌉니다.</p>
+      </details>
+      <details>
+        <summary>전기 400kWh를 넘으면 왜 갑자기 비싸지나요?</summary>
+        <p>400kWh를 넘는 순간 기본요금이 1,600원에서 7,300원으로 오르고, 넘는 양에는 307.3원/kWh가 붙습니다. 사용량 전체에 비싼 단가가 적용되는 건 아니고, 구간을 넘는 양에만 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>K-가스캐시백은 3%만 줄이면 받을 수 있나요?</summary>
+        <p>기본 기준은 전년 같은 기간보다 3% 이상입니다. 다만 따뜻해진 겨울에 자연히 줄어든 몫을 빼기 위해 지역별 온도 보정계수가 붙습니다. 최근 동절기에는 실제 지급 기준이 8%에서 12% 안팎으로 올라간 지역이 있었으니, 그해 공지된 기준을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 정보가 저장되나요?</summary>
+        <p>아니요. 계산은 이 브라우저 안에서만 이루어지고, 입력값을 서버로 보내거나 쿠키와 저장소에 남기지 않습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <span class="brand small"><span class="brand-mark" aria-hidden="true">❄</span> 겨울 난방비 계산기</span>
+      <p>요금표와 단가가 바뀌면 결과도 달라집니다. 실제 청구액은 한전 고지서와 지역 도시가스사 고지서가 기준입니다.</p>
+    </div>
+    <p class="foot-note">이 페이지는 어떤 개인정보도 수집하지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
