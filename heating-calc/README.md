@@ -51,14 +51,26 @@ CONFIG.coupangLinks.tent = 'https://link.coupang.com/a/...';  // 파트너스에
 
 ## 검증
 
+배포한 실제 URL(https://jdoseon-code.github.io/saju-web-/heating-calc/index.html)에서 HTTP 200과 화면 렌더링,
+입력 상호작용을 확인했습니다. 미리보기 이미지는 `preview.png`(1920×945), 점검용 화면은 `tests/screenshots/`에 있습니다.
+
+공식 자료와 대조한 계산값
+
+| 사용량 | 계산 결과 | 대조 |
+| --- | --- | --- |
+| 저압 250kWh | 44,880원 | 공개 계산 사례와 일치 |
+| 저압 350kWh | 70,640원 | 한전 요금 계산 사례와 일치 |
+| 저압 450kWh | 108,050원 | 한전 예시(현행 기금 2.7% 적용)와 일치, 기존 3.7% 예시는 109,010원 |
+| 저압 350kWh, 다자녀 | 52,610원 | 복지할인 16,000원 한도 적용 사례와 일치 |
+| 도시가스 100m³ | 약 107,183원 | 42.7MJ/m³ 적용, 공개 사례 107,160원과 20원대 차이 |
+
 ```bash
 PLAYWRIGHT_BROWSERS_PATH=/workspace/.cache/ms-playwright \
 TMPDIR=/workspace/tmp python3 tests/test_page.py
 ```
 
-`tests/test_page.py`는 공식 요금표 예시(350kWh 70,640원, 450kWh 108,050원 등)와 계산값을 대조하고,
-화면 상호작용과 모바일 가로 스크롤, 콘솔 오류, 외부 요청 여부를 확인한 뒤
-`tests/screenshots/`에 데스크톱과 모바일 스크린샷을 남깁니다.
+`tests/test_page.py`는 위 계산값을 공식 예시와 대조하고, 화면 상호작용과 모바일 가로 스크롤,
+콘솔 오류, 외부 요청 여부를 확인한 뒤 `tests/screenshots/`에 스크린샷을 남깁니다.
 
-> 이 실행 환경의 Chromium은 시스템 라이브러리(libnspr4 등)가 없어 로컬 실행이 되지 않습니다.
-> 배포 후 실제 URL에서 확인하는 방식으로 검증했습니다.
+> 이 작업 환경의 Chromium은 시스템 라이브러리(libnspr4 등)가 없어 로컬 실행이 되지 않아,
+> 배포 후 실제 URL을 브라우저로 열어 확인하는 방식으로 검증했습니다.
