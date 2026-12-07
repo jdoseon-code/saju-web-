@@ -1,12 +1,12 @@
 /* 나의 하루 기록 — 서비스 워커
    화면은 항상 네트워크에서 먼저 받아 최신 상태를 보여 주고,
    오프라인이거나 느릴 때만 캐시를 사용합니다. */
-const CACHE = 'my-diary-v2';
+const CACHE = 'my-diary-v3';
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=2',
-  './app.js?v=2',
+  './style.css?v=3',
+  './app.js?v=3',
   './manifest.webmanifest',
   './vendor/leaflet/leaflet.js',
   './vendor/leaflet/leaflet.css',

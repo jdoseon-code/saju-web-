@@ -414,6 +414,7 @@ textarea,input[type=text],input[type=search],input[type=number],input:not([type]
 }
 .diary-meta .mood{font-size:13px;}
 .diary-snippet{
+  display:block;
   font-size:12.5px;color:var(--ink-2);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
@@ -738,7 +739,7 @@ kbd{
   border-radius:12px;
   transition:color .15s ease, background .15s ease;
 }
-.tab-ico{font-size:19px;line-height:1.15;filter:grayscale(.55);opacity:.8;transition:all .16s ease;}
+.tab-ico{font-size:19px;line-height:1.15;filter:grayscale(.35);opacity:.86;transition:all .16s ease;}
 .tab-txt{font-size:10px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;}
 .tab.on{color:var(--pink-deep);}
 .tab.on .tab-ico{filter:none;opacity:1;transform:translateY(-1px) scale(1.06);}

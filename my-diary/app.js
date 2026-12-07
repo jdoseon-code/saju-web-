@@ -762,7 +762,7 @@
         '</div>' +
         '<div class="field"><span>색상</span><div class="color-row" id="memoColors">' +
           Object.keys(MEMO_COLORS).map(c =>
-            '<button type="button" class="color-dot c-' + c + (c === color ? ' on' : '') + '" data-color="' + c + '" aria-label="' + MEMO_COLORS[c] + '"></button>').join('') +
+            '<button type="button" class="color-dot c-' + c + (c === color ? ' on' : '') + '" data-color="' + c + '" aria-pressed="' + (c === color) + '" aria-label="' + MEMO_COLORS[c] + '"></button>').join('') +
         '</div></div>' +
         '<label class="pin-toggle"><input type="checkbox" id="memoPin"' + (memo && memo.pinned ? ' checked' : '') + '> 📌 맨 위에 고정</label>' +
         '<div class="sheet-actions">' +
@@ -793,7 +793,11 @@
       const dot = e.target.closest('[data-color]');
       if (dot) {
         color = dot.dataset.color;
-        $$('#memoColors .color-dot').forEach(d => d.classList.toggle('on', d.dataset.color === color));
+        $$('#memoColors .color-dot').forEach(d => {
+          const on = d.dataset.color === color;
+          d.classList.toggle('on', on);
+          d.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         return;
       }
       const addBtn = e.target.closest('#memoCheckAdd');
@@ -1266,7 +1270,7 @@
         '<label class="field"><span>가게 이름</span><input name="name" maxlength="40" placeholder="예: 광화문 손칼국수" value="' + esc(base.name) + '"></label>' +
         '<label class="field"><span>대표 메뉴</span><input name="menu" maxlength="60" placeholder="예: 칼국수 · 왕만두" value="' + esc(base.menu) + '"></label>' +
         '<div class="field"><span>별점</span><div class="star-row" id="starRow">' +
-          [1, 2, 3, 4, 5].map(n => '<button type="button" class="star' + (n <= rating ? ' on' : '') + '" data-star="' + n + '" aria-label="별 ' + n + '개">★</button>').join('') +
+          [1, 2, 3, 4, 5].map(n => '<button type="button" class="star' + (n <= rating ? ' on' : '') + '" data-star="' + n + '" aria-pressed="' + (n <= rating) + '" aria-label="별 ' + n + '개">★</button>').join('') +
         '</div></div>' +
         '<label class="field"><span>한 줄평</span><input name="comment" maxlength="100" placeholder="예: 국물이 진하고 면이 쫄깃해요" value="' + esc(base.comment) + '"></label>' +
         '<div class="field"><span>사진</span><div class="photo-slot" id="restPhotoSlot"></div></div>' +
@@ -1293,7 +1297,11 @@
       const st = e.target.closest('[data-star]');
       if (st) {
         rating = Number(st.dataset.star);
-        $$('#starRow .star').forEach(s => s.classList.toggle('on', Number(s.dataset.star) <= rating));
+        $$('#starRow .star').forEach(s => {
+          const on = Number(s.dataset.star) <= rating;
+          s.classList.toggle('on', on);
+          s.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         return;
       }
       if (e.target.closest('#rpAdd') || e.target.closest('#rpChange')) {
