@@ -26,6 +26,7 @@ CONFIG.adsense.slots.bottom = '0987654321';
 CONFIG.coupangLinks.tent = 'https://link.coupang.com/a/...';  // 파트너스에서 발급받은 주소만
 ```
 
+- 2026-12-08에 추천 6종 전부에 도소 님이 발급한 쿠팡 파트너스 단축 링크를 넣었습니다. 링크가 있는 항목은 버튼 문구가 '쿠팡에서 보기'로 바뀌고 그 주소로 바로 이동합니다.
 - `coupangLinks`가 비어 있으면 쿠팡 검색 결과(`/np/search?q=`)로 연결됩니다. 가짜 단축 주소는 넣지 않았습니다.
 - 애드센스를 켜기 전까지 이 페이지는 외부 스크립트를 하나도 불러오지 않습니다.
 - 쿠팡 파트너스 대가성 문구는 추천 아이템 아래와 설정값에 그대로 들어 있습니다.
@@ -52,7 +53,11 @@ CONFIG.coupangLinks.tent = 'https://link.coupang.com/a/...';  // 파트너스에
 ## 검증
 
 배포한 실제 URL(https://jdoseon-code.github.io/saju-web-/heating-calc/index.html)에서 HTTP 200과 화면 렌더링,
-입력 상호작용을 확인했습니다. 미리보기 이미지는 `preview.png`(1920×945), 점검용 화면은 `tests/screenshots/`에 있습니다.
+입력 상호작용을 확인했습니다.
+
+2026-12-08 배포(커밋 `008a24e`, `50a9c2d`) 뒤 재확인: 배포 페이지의 추천 카드 6개 버튼 `href`가 모두
+`https://link.coupang.com/a/…` 단축 주소와 일치했고, 6개 주소 모두 302로 각 쿠팡 상품 페이지
+(`lptag=AF9117595`)에 연결되는 것을 확인했습니다. 미리보기 이미지는 `preview.png`(1920×945), 점검용 화면은 `tests/screenshots/`에 있습니다.
 
 공식 자료와 대조한 계산값
 
