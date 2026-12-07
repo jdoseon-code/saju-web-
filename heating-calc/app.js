@@ -24,12 +24,12 @@
     // 쿠팡 파트너스 딥링크. 발급받은 링크를 넣으면 검색 링크 대신 그 링크로 이동합니다.
     // 가짜 link.coupang.com 단축 주소를 만들지 마세요. 발급받은 주소만 넣습니다.
     coupangLinks: {
-      tent: '',
-      bubble: '',
-      strip: '',
-      watermat: '',
-      multitap: '',
-      pipe: ''
+      tent: 'https://link.coupang.com/a/jif5EC8O3U',
+      bubble: 'https://link.coupang.com/a/jighSZSKAu',
+      strip: 'https://link.coupang.com/a/jiglImhwBw',
+      watermat: 'https://link.coupang.com/a/jigri02Vsy',
+      multitap: 'https://link.coupang.com/a/jiguVM1T7Q',
+      pipe: 'https://link.coupang.com/a/jigyW2xHye'
     },
     coupangSearch: 'https://www.coupang.com/np/search?q=',
     coupangDisclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
