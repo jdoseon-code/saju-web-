@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026~2027 월세 vs 전세 1분 비교 계산기</title>
+<meta name="description" content="월세 세액공제, 전세대출 이자, 보증금 기회비용까지 반영해 월세와 전세 중 무엇이 유리한지 1분 만에 비교하세요.">
+<link rel="canonical" href="https://jdoseon-code.github.io/saju-web-/rent-calc/index.html">
+<meta name="theme-color" content="#3182f6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="월세 vs 전세 1분 비교 계산기">
+<meta property="og:description" content="세액공제·대출이자·기회비용까지 한 번에 계산">
+<meta property="og:url" content="https://jdoseon-code.github.io/saju-web-/rent-calc/index.html">
+<style>
+:root{--bg:#f2f4f6;--card:#fff;--tx:#191f28;--sub:#6b7684;--line:#e5e8eb;--pri:#3182f6;--pri2:#e8f3ff;--red:#f04452;--amb:#ffb800;--grn:#00b386;--gry:#b0b8c1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{padding:20px 4px 16px}
+header .tag{display:inline-block;background:var(--pri2);color:var(--pri);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+h1{font-size:24px;line-height:1.35;margin:10px 0 6px;letter-spacing:-.5px}
+header p{color:var(--sub);font-size:14px}
+.grid{display:grid;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:420px 1fr;align-items:start}.sticky{position:sticky;top:16px}}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.card+.card{margin-top:16px}
+.card h2{font-size:17px;margin-bottom:14px;letter-spacing:-.3px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:600}
+.in{display:flex;align-items:center;background:#f9fafb;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;transition:.15s}
+.in:focus-within{border-color:var(--pri);background:#fff}
+.in input,.in select{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:600;padding:13px 0;color:var(--tx);outline:0;font-family:inherit}
+.in span{color:var(--sub);font-size:14px;margin-left:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f9fafb;border-radius:12px;font-size:14px;margin-bottom:10px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pri)}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--pri);padding:10px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ▾"}
+.hint{font-size:12px;color:var(--sub);margin-top:-6px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#3182f6,#1b64da);color:#fff}
+.hero small{opacity:.85;font-size:13px}
+.hero .big{font-size:26px;font-weight:800;margin:6px 0;letter-spacing:-.6px;line-height:1.3}
+.hero .sub{font-size:14px;opacity:.9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.box{border:2px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.box.win{border-color:var(--pri);background:var(--pri2)}
+.box b{display:block;font-size:13px;color:var(--sub)}
+.box .v{font-size:19px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
+.box .m{font-size:12px;color:var(--sub);margin-top:2px}
+.badge{position:absolute;top:-10px;right:10px;background:var(--pri);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--line);margin:6px 0 4px}
+.bar i{display:block;height:100%;min-width:0;transition:width .4s}
+.lbl{font-size:13px;font-weight:700;margin-top:14px;display:flex;justify-content:space-between}
+.lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--sub)}
+.lg em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.net{height:14px;border-radius:7px;background:var(--pri);transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--sub)}
+th{font-size:12px;color:var(--sub)}
+tr.t td{font-weight:800;border-bottom:0;color:var(--tx)}
+.neg{color:var(--grn)}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;min-height:52px}
+.b1{background:var(--pri);color:#fff}
+.b2{background:var(--pri2);color:var(--pri)}
+.btn.soon{background:#f2f4f6;color:var(--sub);cursor:default}
+.btn .chip{display:inline-block;background:#fff;color:var(--sub);font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:1px;border:1px solid var(--line)}
+.acts{display:grid;gap:10px;margin-top:14px}
+.aff{display:grid;gap:10px}
+@media(min-width:600px){.aff{grid-template-columns:1fr 1fr}}
+.aff a{display:block;padding:14px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:var(--tx)}
+.aff a:active,.aff a:hover{border-color:var(--pri)}
+.aff b{font-size:15px}.aff p{font-size:13px;color:var(--sub);margin-top:2px}
+.disc{font-size:12px;color:var(--sub);line-height:1.6}
+.ad{font-size:12px;background:#fff8e1;color:#8a6d00;padding:10px 12px;border-radius:10px;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);background:#333d4b;color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;font-size:12px;color:var(--gry);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="tag">2026.12.2 국회 본회의 통과 세법 반영</span>
+<h1>월세 vs 전세,<br>1분 만에 비교해 보세요</h1>
+<p>월세 세액공제·전세대출 이자·보증금 기회비용까지 한 번에 계산합니다.</p>
+</header>
+
+<div class="grid">
+<div>
+<div class="card">
+<h2>🏠 월세 조건</h2>
+<div class="f"><label for="wDep">월세 보증금</label><div class="in"><input id="wDep" type="number" inputmode="decimal" value="5000"><span>만원</span></div></div>
+<div class="f"><label for="wRent">월세</label><div class="in"><input id="wRent" type="number" inputmode="decimal" value="80"><span>만원/월</span></div></div>
+</div>
+
+<div class="card">
+<h2>🔑 전세 조건</h2>
+<div class="f"><label for="jDep">전세보증금</label><div class="in"><input id="jDep" type="number" inputmode="decimal" value="30000"><span>만원</span></div></div>
+<div class="row">
+<div class="f"><label for="jLoan">전세대출 비율</label><div class="in"><input id="jLoan" type="number" inputmode="decimal" value="70"><span>%</span></div></div>
+<div class="f"><label for="jRate">대출 금리(연)</label><div class="in"><input id="jRate" type="number" inputmode="decimal" step="0.1" value="4.0"><span>%</span></div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>⚙️ 세금·기회비용 설정</h2>
+<div class="row">
+<div class="f"><label for="opp">보증금 기회비용(연)</label><div class="in"><input id="opp" type="number" inputmode="decimal" step="0.1" value="3.0"><span>%</span></div></div>
+<div class="f"><label for="years">거주 기간</label><div class="in"><input id="years" type="number" inputmode="numeric" value="2"><span>년</span></div></div>
+</div>
+<p class="hint">기회비용 = 보증금을 예금·투자에 굴렸다면 받을 수익률 (기본 3%)</p>
+<div class="row">
+<div class="f"><label for="taxYear">적용 연도</label><div class="in"><select id="taxYear"><option value="2026">2026년</option><option value="2027" selected>2027년 (개정법)</option></select></div></div>
+<div class="f"><label for="income">총급여 구간</label><div class="in"><select id="income"><option value="low">5,500만 이하</option><option value="mid">5,500~8,000만</option><option value="high">8,000만 초과</option></select></div></div>
+</div>
+<label class="chk"><input id="eligible" type="checkbox" checked>무주택 세대주 (월세 세액공제 대상)</label>
+<label class="chk"><input id="youth" type="checkbox">청년 (만 15~34세, 병역 최대 6년 가산)</label>
+<label class="chk"><input id="ded" type="checkbox" checked>전세대출 이자 소득공제(40%) 반영</label>
+<details>
+<summary>세부 기준 직접 수정</summary>
+<div class="row">
+<div class="f"><label for="cRate">월세 공제율</label><div class="in"><input id="cRate" type="number" inputmode="decimal" step="0.1" value="17"><span>%</span></div></div>
+<div class="f"><label for="cLimit">월세 연 한도</label><div class="in"><input id="cLimit" type="number" inputmode="decimal" value="1400"><span>만원</span></div></div>
+</div>
+<div class="row">
+<div class="f"><label for="mRate">적용 소득세율</label><div class="in"><input id="mRate" type="number" inputmode="decimal" step="0.1" value="16.5"><span>%</span></div></div>
+<div class="f"><label for="jFee">전세보증료(연)</label><div class="in"><input id="jFee" type="number" inputmode="decimal" step="0.01" value="0.15"><span>%</span></div></div>
+</div>
+<p class="hint">2026년: 한도 1,000만원 · 15%(총급여 5,500만 이하 17%).<br>
+2027년: 한도 1,400만원(2026.12.2 본회의 통과, 정부안 1,200만원에서 상향) · 청년은 소득요건 충족 시 17%(2027~2029년).<br>
+2027년 기준은 2027년 1월 1일 이후 지급하는 월세분부터 적용됩니다.</p>
+</details>
+</div>
+</div>
+
+<div class="sticky">
+<div class="card hero">
+<small id="hTop">계산 중…</small>
+<div class="big" id="hBig">-</div>
+<div class="sub" id="hSub"></div>
+</div>
+
+<div class="card">
+<h2>한눈에 비교 <small style="color:var(--sub);font-weight:500">(월 실질 부담)</small></h2>
+<div class="two">
+<div class="box" id="bW"><span class="badge" style="display:none">추천</span><b>월세</b><div class="v" id="vW">-</div><div class="m" id="mW"></div></div>
+<div class="box" id="bJ"><span class="badge" style="display:none">추천</span><b>전세</b><div class="v" id="vJ">-</div><div class="m" id="mJ"></div></div>
+</div>
+<div class="lbl"><span>월세 비용 구성</span><span id="gW"></span></div>
+<div class="bar" id="barW"></div>
+<div class="lbl"><span>전세 비용 구성</span><span id="gJ"></span></div>
+<div class="bar" id="barJ"></div>
+<div class="lg"><span><em style="background:var(--pri)"></em>월세</span><span><em style="background:var(--amb)"></em>기회비용</span><span><em style="background:var(--red)"></em>대출이자</span><span><em style="background:var(--gry)"></em>보증료</span></div>
+<div class="lbl"><span>세금혜택 차감 후 (연)</span></div>
+<div style="margin-top:8px"><div style="font-size:12px;color:var(--sub)">월세</div><div class="net" id="nW"></div></div>
+<div style="margin-top:8px"><div style="font-size:12px;color:var(--sub)">전세</div><div class="net" id="nJ" style="background:var(--grn)"></div></div>
+</div>
+
+<div class="card">
+<h2>연간 상세 내역</h2>
+<table id="tbl"></table>
+</div>
+
+<div class="card">
+<div class="acts">
+<button class="btn b1" id="share" type="button">🔗 결과 공유하기 (URL 복사)</button>
+<a class="btn b2" id="kmong" href="#" target="_blank" rel="noopener"><span id="kmongTxt">📘 절약·가계부 전자책 보러가기</span></a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>🛒 이사·자취·절약 추천 아이템</h2>
+<div class="aff" id="aff"></div>
+<div class="ad" id="ad"></div>
+</div>
+
+<div class="card disc">
+※ 본 계산기는 입력값을 단순 가정한 참고용 결과이며, 세법·금리·한도는 변경될 수 있습니다. 2027년 기준은 2026년 세법개정안(2026.12.2 국회 본회의 통과, 공포 전) 내용으로, 2027년 1월 1일 이후 지급하는 월세·이자분부터 적용됩니다. 월세 세액공제는 무주택 세대주, 총급여 8,000만원(종합소득 7,000만원) 이하, 전용 85㎡ 이하 또는 기준시가 요건, 전입신고·임대차계약서 등 요건 충족이 필요하고, 공제액은 결정세액을 넘을 수 없습니다. 전세대출 이자 소득공제는 원리금 상환액의 40%(연 400만원, 주택청약 공제와 합산) 기준인데, 여기서는 이자 상환액에만 40%를 적용해 전세 쪽 혜택을 보수적으로 잡았습니다. 관리비·중개수수료·집값 변동·전세사기 위험은 반영하지 않았습니다. 최종 판단 전 국세청 홈택스 및 금융기관에서 확인하세요.
+</div>
+<footer>© 월세 vs 전세 계산기 · 입력한 정보는 서버로 전송되지 않습니다.</footer>
+</div>
+<div id="toast"></div>
+
+<script>
+const CONFIG = {
+  // 크몽 상품 링크. '#'이면 "준비 중" 안내만 띄우고 외부로 나가지 않습니다.
+  kmongUrl: '#',
+  kmongPendingMsg: '크몽 상품 오픈 준비 중입니다. 곧 알려드릴게요!',
+  // 제휴: 지금은 쿠팡 검색 URL. link.coupang.com 단축 링크를 받으면 url만 교체하면 됩니다.
+  affiliateItems: [
+    {title:'이사 박스·포장 용품 세트', desc:'이사 준비 필수템 한 번에', url: cp('이사 박스 테이프 포장용품 세트')},
+    {title:'자취 필수 주방 가전', desc:'혼자 살 때 꼭 필요한 가전 모음', url: cp('자취 주방가전 세트')},
+    {title:'스마트 멀티탭·절전 용품', desc:'매달 전기요금 줄이는 아이템', url: cp('스마트 멀티탭 절전')},
+    {title:'수납·공간 정리 용품', desc:'좁은 집도 넓게 쓰는 정리템', url: cp('원룸 수납 정리 선반')},
+    {title:'가계부·재테크 노트', desc:'고정비 관리 시작하기', url: cp('가계부 노트')},
+    {title:'곰팡이·결로 방지 세트', desc:'월세·전세 입주 전 점검 필수', url: cp('곰팡이 제거 결로 방지')}
+  ],
+  disclosure: '이 포스팅은 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 구매자에게 추가 비용은 발생하지 않습니다.'
+};
+
+// 쿠팡 검색 URL 생성기 (제휴 단축 링크로 교체할 때 이 함수 호출만 url 값으로 바꾸면 됩니다)
+function cp(q) { return 'https://www.coupang.com/np/search?q=' + encodeURIComponent(q); }
+
+const $ = id => document.getElementById(id);
+const IDS = ['wDep','wRent','jDep','jLoan','jRate','jFee','opp','years','taxYear','income','youth','eligible','cRate','cLimit','ded','mRate'];
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+const man = m => Math.round(m).toLocaleString('ko-KR') + '만원';
+const won = w => Math.round(w).toLocaleString('ko-KR') + '원';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// 법정 기준값: 2026년 1,000만원 / 2027년 1,400만원(2026.12.2 국회 본회의 통과)
+const LIMIT = { 2026: 1000, 2027: 1400 };
+
+function preset() {
+  const y = $('taxYear').value, inc = $('income').value, yo = $('youth').checked;
+  $('cLimit').value = LIMIT[y] || LIMIT[2027];
+  let r = inc === 'low' ? 17 : inc === 'mid' ? 15 : 0;
+  // 청년 우대 17%: 2027~2029년, 소득요건(총급여 8,000만 이하) 충족 시
+  if (y === '2027' && yo && inc !== 'high') r = 17;
+  $('cRate').value = r;
+}
+
+function calc() {
+  const wDep = num('wDep'), wRent = num('wRent'), jDep = num('jDep');
+  const ratio = Math.min(num('jLoan'), 100) / 100, opp = num('opp') / 100;
+  const yrs = Math.max(1, Math.round(num('years')) || 1);
+  const eligible = $('eligible').checked && $('income').value !== 'high';
+  const credit = eligible ? Math.min(12 * wRent, num('cLimit')) * num('cRate') / 100 : 0;
+  const w = { rent: 12 * wRent, opp: wDep * opp, int: 0, fee: 0, benefit: credit };
+  const loan = jDep * ratio;
+  const j = { rent: 0, opp: (jDep - loan) * opp, int: loan * num('jRate') / 100, fee: loan * num('jFee') / 100, benefit: 0 };
+  if ($('ded').checked) j.benefit = Math.min(400, j.int * 0.4) * num('mRate') / 100;
+  w.gross = w.rent + w.opp + w.int + w.fee; w.net = w.gross - w.benefit;
+  j.gross = j.rent + j.opp + j.int + j.fee; j.net = j.gross - j.benefit;
+  return { w, j, yrs, loan, credit };
+}
+
+function bar(el, o, max) {
+  const cols = [['rent','var(--pri)'],['opp','var(--amb)'],['int','var(--red)'],['fee','var(--gry)']];
+  el.innerHTML = cols.map(([k,c]) => o[k] > 0 ? `<i style="width:${(o[k] / max * 100).toFixed(2)}%;background:${c}"></i>` : '').join('');
+}
+
+function render() {
+  const { w, j, yrs } = calc();
+  const diff = j.net - w.net, wWin = diff > 0, tie = Math.abs(diff) < 0.5;
+  const dm = Math.abs(diff) * 10000 / 12, dt = Math.abs(diff) * yrs;
+  $('hTop').textContent = `${yrs}년 거주 기준 · 세금혜택 반영`;
+  $('hBig').textContent = tie ? '두 선택의 비용이 거의 같아요' : `${wWin ? '월세' : '전세'}가 월 ${won(dm)} 더 유리해요`;
+  $('hSub').textContent = tie ? '' : `${yrs}년 합계 약 ${man(dt)} 차이 (연 ${man(Math.abs(diff))})`;
+  $('vW').textContent = won(w.net * 10000 / 12);
+  $('vJ').textContent = won(j.net * 10000 / 12);
+  $('mW').textContent = `${yrs}년 ${man(w.net * yrs)}`;
+  $('mJ').textContent = `${yrs}년 ${man(j.net * yrs)}`;
+  $('bW').classList.toggle('win', !tie && wWin);
+  $('bJ').classList.toggle('win', !tie && !wWin);
+  $('bW').firstElementChild.style.display = !tie && wWin ? 'block' : 'none';
+  $('bJ').firstElementChild.style.display = !tie && !wWin ? 'block' : 'none';
+  const max = Math.max(w.gross, j.gross, 1);
+  bar($('barW'), w, max); bar($('barJ'), j, max);
+  $('gW').textContent = '연 ' + man(w.gross); $('gJ').textContent = '연 ' + man(j.gross);
+  const nm = Math.max(w.net, j.net, 1);
+  $('nW').style.width = Math.max(2, w.net / nm * 100) + '%';
+  $('nJ').style.width = Math.max(2, j.net / nm * 100) + '%';
+  const row = (n, a, b, neg) => `<tr><td>${n}</td><td class="${neg && a ? 'neg' : ''}">${neg && a ? '-' : ''}${man(a)}</td><td class="${neg && b ? 'neg' : ''}">${neg && b ? '-' : ''}${man(b)}</td></tr>`;
+  $('tbl').innerHTML = '<tr><th></th><th>월세</th><th>전세</th></tr>' +
+    row('월세 납부', w.rent, j.rent) + row('보증금 기회비용', w.opp, j.opp) +
+    row('전세대출 이자', w.int, j.int) + row('보증료', w.fee, j.fee) +
+    row('세금 혜택', w.benefit, j.benefit, true) +
+    `<tr class="t"><td>연 실질 부담</td><td>${man(w.net)}</td><td>${man(j.net)}</td></tr>`;
+  try { history.replaceState(null, '', '?' + params()); } catch (e) { /* file:// 등에서 막히면 URL만 그대로 둡니다 */ }
+}
+
+function params() {
+  const p = new URLSearchParams();
+  IDS.forEach(id => { const e = $(id); p.set(id, e.type === 'checkbox' ? (e.checked ? 1 : 0) : e.value); });
+  return p.toString();
+}
+
+function loadParams() {
+  const p = new URLSearchParams(location.search);
+  if (![...p.keys()].length) return;
+  IDS.forEach(id => {
+    if (!p.has(id)) return;
+    const e = $(id), v = p.get(id);
+    if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v;
+  });
+}
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+async function share() {
+  const url = location.origin + location.pathname + '?' + params();
+  try {
+    if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
+      await navigator.share({ title: '월세 vs 전세 계산기', url }); return;
+    }
+    await navigator.clipboard.writeText(url);
+    toast('링크가 복사되었어요');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('링크가 복사되었어요'); } catch (_) { prompt('아래 링크를 복사하세요', url); }
+    ta.remove();
+  }
+}
+
+function setupKmong() {
+  const el = $('kmong');
+  const url = CONFIG.kmongUrl;
+  const ready = !!url && url !== '#' && url !== '';
+  if (ready) { el.href = url; el.target = '_blank'; return; }
+  // 미연결 상태: 죽은 링크로 이동하지 않고 안내만
+  el.href = '#';
+  el.removeAttribute('target');
+  el.setAttribute('aria-disabled', 'true');
+  el.classList.add('soon');
+  $('kmongTxt').innerHTML = '📘 절약·가계부 전자책 <span class="chip">준비 중</span>';
+  el.addEventListener('click', e => { e.preventDefault(); toast(CONFIG.kmongPendingMsg); });
+}
+
+function setupAffiliate() {
+  $('aff').innerHTML = CONFIG.affiliateItems.map(i => {
+    const has = i.url && i.url !== '#';
+    const inner = `<b>${esc(i.title)}</b><p>${esc(i.desc)}</p>`;
+    return has
+      ? `<a href="${esc(i.url)}" target="_blank" rel="sponsored noopener nofollow">${inner}</a>`
+      : `<a href="#" data-pending="1" aria-disabled="true">${inner}</a>`;
+  }).join('');
+  $('aff').addEventListener('click', e => {
+    const a = e.target.closest('a[data-pending]');
+    if (a) { e.preventDefault(); toast('제휴 링크 준비 중입니다'); }
+  });
+  $('ad').textContent = CONFIG.disclosure;
+}
+
+function init() {
+  setupKmong();
+  setupAffiliate();
+  preset();
+  loadParams();
+  ['taxYear','income','youth'].forEach(id => $(id).addEventListener('change', () => { preset(); render(); }));
+  IDS.forEach(id => { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  $('share').addEventListener('click', share);
+  render();
+}
+init();
+</script>
+</body>
+</html>
