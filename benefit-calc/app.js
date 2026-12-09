@@ -8,11 +8,12 @@
   "use strict";
 
   /* ------------------------------------------------------------------
-     설정 — 크몽 승인 후 아래 kmongUrl 한 줄만 채우면 CTA가 연결됩니다.
-     예: kmongUrl: "https://kmong.com/gig/887244"
+     설정 — 크몽 #887244 승인 완료(2026-12-09).
+     셀프마케팅 링크는 수수료 10% 적용 → https://kmong.com/gig/887244 로 리다이렉트됩니다.
+     링크를 바꿀 때는 아래 kmongUrl 한 줄만 고치면 CTA가 따라옵니다.
      ------------------------------------------------------------------ */
   var CONFIG = {
-    kmongUrl: "",
+    kmongUrl: "https://kmong.com/self-marketing/887244/e6FeNR63yp",
     kmongProductId: "887244",
     kmongPrice: 5000,
     asOf: "2026-12-02"

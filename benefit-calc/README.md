@@ -20,20 +20,20 @@
 | `tests/screenshot.py` | Playwright 렌더링·상호작용·모바일 검증 + 스크린샷 |
 | `tests/screenshots/` | 데스크톱 전체, 모바일 전체/상단, 렌더링 리포트 |
 
-## 크몽 승인 후 연결
+## 크몽 판매 링크 (2026-12-09 승인 완료)
 
-`app.js` 맨 위의 한 줄만 채우면 CTA가 살아납니다.
+`app.js` 맨 위의 한 줄이 지금 연결돼 있는 판매 링크입니다.
 
 ```js
 var CONFIG = {
-  kmongUrl: "",                    // ← "https://kmong.com/gig/887244"
+  kmongUrl: "https://kmong.com/self-marketing/887244/e6FeNR63yp",  // 셀프마케팅(수수료 10%) → gig/887244로 리다이렉트
   kmongProductId: "887244",
   kmongPrice: 5000,
   asOf: "2026-12-02"
 };
 ```
 
-비어 있는 동안 CTA는 `aria-disabled="true"` 상태로 “크몽 판매 페이지 준비 중”이라고 표시됩니다. 승인 전에 죽은 링크를 걸지 않기 위한 처리입니다.
+`CONFIG.kmongUrl`이 비어 있으면 CTA는 `aria-disabled="true"` 상태로 “크몽 판매 페이지 준비 중”이 되고, 채우면 `applyConfig()`가 `href`·`target="_blank"`를 걸고 비활성 표시를 지웁니다. 지금은 승인·연결이 끝났으므로 `index.html`에도 같은 링크가 박혀 있어 JS가 막혀도 구매 버튼이 동작합니다.
 
 ## 로컬에서 보기
 
@@ -102,5 +102,4 @@ python3 tests/screenshot.py
 ## 아직 안 한 것
 
 - GitHub 저장소 생성·배포·도메인 연결은 브리프 지시대로 하지 않았습니다.
-- 크몽 승인 전이라 `CONFIG.kmongUrl`은 비어 있습니다.
-- 실제 판매 페이지가 열리면 `kmongUrl`을 채우고, OG 이미지(`preview.png`)와 canonical URL을 배포 주소에 맞게 한 번 더 확인하세요.
+- 크몽 #887244는 2026-12-09 승인돼 `CONFIG.kmongUrl`·CTA `href`에 셀프마케팅 링크가 연결됐습니다. OG 이미지(`preview.png`)와 canonical URL은 아직 배포 주소 기준으로 손보지 않았습니다.
