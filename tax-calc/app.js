@@ -11,7 +11,7 @@
      kmongUrl 에 크몽 상품 주소를 넣으면 하단 배너가 자동으로 활성화된다.
      비어 있으면 "준비 중" 상태로 남는다. */
   var CONFIG = {
-    kmongUrl: '',
+    kmongUrl: 'https://kmong.com/self-marketing/890269/yE6GmGUNCy',
     kmongPrice: 5000,
     taxYear: 2026,
     deadline: '2026-12-31'
