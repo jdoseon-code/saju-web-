@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무료 생활 금융 도구 모음</title>
+<meta name="description" content="지원금, 연말정산, 난방비, 월세 전세 계산기와 크몽 PDF 가이드를 한곳에 모은 링크 모음">
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --text: #1b1d29;
+    --muted: #6b7084;
+    --line: #e4e6ef;
+    --brand: #4f46e5;
+    --brand-2: #7c3aed;
+    --accent: #ff7a45;
+    --shadow: 0 4px 14px rgba(30, 32, 60, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12131a;
+      --surface: #1d1f2b;
+      --text: #f1f2f8;
+      --muted: #9aa0b8;
+      --line: #2c2f40;
+      --brand: #8b85ff;
+      --brand-2: #a78bfa;
+      --accent: #ff9566;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  header { text-align: center; padding: 12px 4px 20px; }
+  header h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 1.05rem; font-weight: 800; margin: 24px 4px 12px;
+  }
+  .section-title small { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+
+  .card {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 76px; padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    color: inherit; text-decoration: none;
+    margin-bottom: 12px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .card:active { transform: scale(0.98); }
+  .card:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .icon {
+    flex: 0 0 48px; width: 48px; height: 48px;
+    display: grid; place-items: center;
+    font-size: 1.5rem; border-radius: 14px;
+    background: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  }
+  .body { flex: 1; min-width: 0; }
+  .name { font-weight: 700; font-size: 1rem; line-height: 1.35; word-break: keep-all; }
+  .desc { color: var(--muted); font-size: 0.83rem; margin-top: 2px; word-break: keep-all; }
+  .arrow { color: var(--muted); font-size: 1.3rem; flex: 0 0 auto; }
+
+  .card.featured {
+    flex-direction: column; align-items: stretch; gap: 10px;
+    padding: 20px 18px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    border: none; color: #fff;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+  }
+  .card.featured.alt { background: linear-gradient(135deg, #ff7a45, #f43f5e); box-shadow: 0 8px 22px rgba(244, 63, 94, 0.32); }
+  .featured .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badge {
+    background: rgba(255, 255, 255, 0.22); color: #fff;
+    font-size: 0.75rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .price { font-weight: 800; font-size: 1.05rem; }
+  .featured .name { font-size: 1.15rem; }
+  .featured .desc { color: rgba(255, 255, 255, 0.9); font-size: 0.88rem; }
+  .cta {
+    display: block; text-align: center; font-weight: 800;
+    background: #fff; color: #1b1d29;
+    border-radius: 12px; padding: 13px; margin-top: 4px;
+  }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>무료 생활 금융 도구 모음</h1>
+    <p>1분이면 끝나는 계산기와 절세 가이드를 한곳에서</p>
+  </header>
+
+  <div class="section-title">크몽 PDF 가이드 <small>지금 가장 많이 찾는 상품</small></div>
+  <div id="paid"></div>
+
+  <div class="section-title">무료 도구 6종 <small>누르면 바로 열려요</small></div>
+  <div id="free"></div>
+
+  <footer>링크는 새 탭에서 열립니다</footer>
+</div>
+
+<script>
+  var paid = [
+    {
+      badge: "크몽 PDF",
+      price: "5,000원",
+      name: "다자녀 육아 가구 지원금 체크리스트",
+      desc: "놓치기 쉬운 지원금을 한 장씩 확인하세요",
+      url: "https://kmong.com/self-marketing/887244/e6FeNR63yp",
+      alt: false
+    },
+    {
+      badge: "크몽 PDF",
+      price: "5,000원",
+      name: "2026 연말정산 12월 막차 절세 가이드북",
+      desc: "12월 안에 챙겨야 할 절세 포인트 총정리",
+      url: "https://kmong.com/self-marketing/890269/yE6GmGUNCy",
+      alt: true
+    }
+  ];
+
+  var free = [
+    { icon: "💰", name: "2026 숨은 지원금 1분 계산기", desc: "내가 받을 수 있는 지원금 확인", url: "https://jdoseon-code.github.io/saju-web-/benefit-calc/" },
+    { icon: "🧾", name: "2026 연말정산 막차 계산기", desc: "남은 기간 절세 금액 미리 계산", url: "https://jdoseon-code.github.io/saju-web-/tax-calc/" },
+    { icon: "🔥", name: "겨울 난방비 전기세 1분 계산기", desc: "이번 겨울 예상 요금 확인", url: "https://jdoseon-code.github.io/saju-web-/heating-calc/" },
+    { icon: "🏠", name: "월세 vs 전세 비교 계산기", desc: "어느 쪽이 유리한지 바로 비교", url: "https://jdoseon-code.github.io/saju-web-/rent-calc/" },
+    { icon: "🔮", name: "1분 무료 사주×MBTI 카드", desc: "나만의 결과 카드를 만들어 보세요", url: "https://jdoseon-code.github.io/saju-web-/" },
+    { icon: "📔", name: "감성 다이어리 웹앱 「나의 하루 기록」", desc: "하루를 예쁘게 남기는 기록장", url: "https://jdoseon-code.github.io/saju-web-/my-diary/" }
+  ];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  document.getElementById("paid").innerHTML = paid.map(function (p) {
+    return '<a class="card featured' + (p.alt ? ' alt' : '') + '" href="' + esc(p.url) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="top"><span class="badge">' + esc(p.badge) + '</span><span class="price">' + esc(p.price) + '</span></div>' +
+      '<div class="name">' + esc(p.name) + '</div>' +
+      '<div class="desc">' + esc(p.desc) + '</div>' +
+      '<span class="cta">자세히 보기</span></a>';
+  }).join("");
+
+  document.getElementById("free").innerHTML = free.map(function (f) {
+    return '<a class="card" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="icon" aria-hidden="true">' + f.icon + '</div>' +
+      '<div class="body"><div class="name">' + esc(f.name) + '</div>' +
+      '<div class="desc">' + esc(f.desc) + '</div></div>' +
+      '<span class="arrow" aria-hidden="true">›</span></a>';
+  }).join("");
+</script>
+</body>
+</html>
