@@ -386,13 +386,11 @@ input[type="date"],input[type="time"]{color-scheme:dark}
 .tiers b{color:var(--text2);font-weight:700}
 .tiers span{font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .apply{margin-top:14px}
-.paybox{
+.buyhint{
   margin-top:12px;padding:13px;border-radius:14px;
   background:rgba(255,255,255,.04);border:1px solid var(--line);
   font-size:12px;color:var(--muted);line-height:1.65;
 }
-.paybox b{color:var(--text2);display:block;font-size:11px;letter-spacing:.08em;margin-bottom:6px}
-.paybox .acct{color:#fff;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .devnote{font-size:11px;color:#7a7f92;margin-top:10px;line-height:1.6}
 .disclaimer{font-size:11px;color:#6f7488;line-height:1.65;margin:14px 0 0;text-align:center}
 
@@ -539,8 +537,7 @@ input[type="date"],input[type="time"]{color-scheme:dark}
 <script src="saju_content.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   0. 설정 — 판매 링크·계좌는 여기서만 바꿉니다.
-      (개인정보·계좌번호를 다른 곳에 흩어 두지 않으려고 한 곳에 모았습니다)
+   0. 설정 — 판매 링크는 여기서만 바꿉니다.
    ═══════════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
   brand: 'MZ 사주 리포트',
@@ -553,9 +550,6 @@ var CONFIG = {
 
   /* 카카오톡 채널 / 인스타 DM 주소. 비워 두면 숨깁니다. */
   kakaoUrl: '',
-
-  /* 계좌이체 안내 — 실제 값을 넣기 전에는 화면에 나오지 않습니다. */
-  bank: { bank: '', account: '', holder: '' },
 
   /* 문의처 표시용(예: 인스타 @계정) */
   contact: '',
@@ -1028,18 +1022,10 @@ var Core = (function () {
       ? '<button class="btn btn-ghost apply" type="button" id="applyBtn">신청 폼으로 이동</button>'
       : '';
 
-    var bank = CONFIG.bank || {};
-    var hasBank = bank.bank && bank.account;
-    var payHtml =
-      '<div class="paybox">' +
-        '<b>계좌이체로 주문하기</b>' +
-        (hasBank
-          ? '<span class="acct">' + esc(bank.bank) + ' ' + esc(bank.account) + '</span><br>예금주 ' + esc(bank.holder || '') +
-            '<br>' + esc(CONFIG.delivery)
-          : '신청서를 남겨 주시면 계좌와 입금 안내를 문자로 보내 드려요.<br>' + esc(CONFIG.delivery)) +
-      '</div>';
+    var buyHintHtml =
+      '<p class="buyhint">구매 버튼을 누르면 크몽 상품 페이지로 이동해요.<br>' + esc(CONFIG.delivery) + '</p>';
 
-    var devNote = (!CONFIG.kmongUrl && !CONFIG.formUrl && !CONFIG.kakaoUrl && !hasBank)
+    var devNote = (!CONFIG.kmongUrl && !CONFIG.formUrl && !CONFIG.kakaoUrl)
       ? '<p class="devnote">※ 판매 링크가 아직 연결되지 않았어요. index.html의 CONFIG에서 kmongUrl(크몽) 또는 formUrl(신청 폼)에 주소를 넣으면 이 버튼이 그곳으로 연결됩니다.</p>'
       : '';
 
@@ -1112,7 +1098,7 @@ var Core = (function () {
         '<button class="btn btn-primary" type="button" id="buyBtn">전체 9쪽 리포트 받기 · ' + esc(CONFIG.priceFrom) + '</button>' +
         '<div class="tiers">' + tiersHtml + '</div>' +
         applyHtml +
-        payHtml +
+        buyHintHtml +
         devNote +
       '</section>' +
 
