@@ -780,7 +780,17 @@
     var btn = $('kmongBtn');
     var note = $('kmongNote');
     var price = document.querySelector('.kmong-price');
+    var guideLinks = [$('resultGuideBtn'), $('mbGuide')];
     if (price) price.innerHTML = '<span class="kmong-won">₩</span>' + formatNumber(CONFIG.kmongPrice);
+    guideLinks.forEach(function (a) {
+      if (!a) return;
+      if (CONFIG.kmongUrl) {
+        a.href = CONFIG.kmongUrl;
+        a.removeAttribute('aria-disabled');
+      } else {
+        a.hidden = true;
+      }
+    });
     if (!btn) return;
     if (CONFIG.kmongUrl) {
       btn.href = CONFIG.kmongUrl;

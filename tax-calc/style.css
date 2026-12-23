@@ -492,6 +492,17 @@ a { color: inherit; }
   grid-column: 2 / -1; font-size: 11.3px; color: #8fa1ba; line-height: 1.45;
 }
 
+.result-guide {
+  display: block; margin-top: 14px; padding: 12px 14px;
+  border: 1px solid rgba(231, 154, 43, .45); border-radius: 12px;
+  background: rgba(231, 154, 43, .10);
+  font-size: 12.5px; line-height: 1.55; color: #e7ecf4;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.result-guide:hover { background: rgba(231, 154, 43, .18); border-color: var(--amber); }
+.result-guide strong { color: var(--amber); font-weight: 800; white-space: nowrap; }
+
 .result-foot { margin-top: 16px; }
 .tier { font-size: 11.5px; color: #8fa1ba; }
 .tier strong { color: #cfdaea; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -545,6 +556,14 @@ a { color: inherit; }
 }
 .why-card h3 { font-size: 15.5px; font-weight: 750; margin-top: 10px; }
 .why-card p:last-child { font-size: 13.2px; color: var(--body); margin-top: 6px; }
+.why-guide { margin-top: 16px; }
+.why-link {
+  display: inline-block;
+  font-size: 13.5px; font-weight: 800; color: var(--amber-ink);
+  text-decoration: none; border-bottom: 1.5px solid rgba(138, 79, 4, .35);
+  padding-bottom: 2px;
+}
+.why-link:hover { border-bottom-color: var(--amber-ink); }
 
 /* ── 크몽 배너 ───────────────────────────────────────────────────────── */
 .kmong { padding: 48px 0 8px; }
@@ -691,11 +710,14 @@ a { color: inherit; }
   font-size: 19px; font-weight: 800; color: var(--amber);
   font-variant-numeric: tabular-nums; line-height: 1.2;
 }
+.mb-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .mb-btn {
   background: var(--amber); color: #3a2200;
   font-size: 13px; font-weight: 800; text-decoration: none;
-  padding: 10px 16px; border-radius: 10px; white-space: nowrap;
+  padding: 10px 14px; border-radius: 10px; white-space: nowrap;
 }
+.mb-btn-sub { background: rgba(255, 255, 255, .14); color: #e7eef8; padding: 10px 12px; }
+.mb-btn-guide { background: var(--amber); color: #3a2200; }
 
 /* ── 반응형 ──────────────────────────────────────────────────────────── */
 @media (min-width: 720px) {
@@ -729,6 +751,11 @@ a { color: inherit; }
   .wrap { padding: 0 14px; }
   .form { padding: 20px 16px 18px; }
   .chip { padding: 6px 10px; font-size: 12.2px; }
+  .mobile-bar { padding-left: 12px; padding-right: 12px; }
+  .mobile-bar-in { gap: 8px; }
+  .mb-amount { font-size: 17px; }
+  .mb-btn { font-size: 12px; padding: 9px 10px; }
+  .mb-btn-sub { padding: 9px 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
